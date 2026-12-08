@@ -37,6 +37,9 @@ export default class InboxPane extends View {
     const p = props() ?? {};
     const str = (v) => (typeof v === "string" && v ? v : null);
     this.dataDir = str(p.dataDir);
+    // props.url: an Inbox on another computer, by its address (one the person published over their tailnet,
+    // `plannotator inbox --tailscale`), used instead of this computer's own.
+    this.url = str(p.url)?.replace(/\/+$/, "") ?? null;
     // "indicator": the status bar's always-shown "Inbox · N", which watches and
     // notifies from Herdr's start; otherwise the full pane.
     this.mode = p.mode === "indicator" ? "indicator" : "pane";
@@ -83,7 +86,7 @@ export default class InboxPane extends View {
   // ── talking to the Inbox ──────────────────────────────────────────────────
 
   async connect() {
-    const found = await findInbox(this.dataDir);
+    const found = this.url ? { base: this.url } : await findInbox(this.dataDir);
     if (!found) return this.offline();
     const inbox = new Inbox(found.base);
     try {
