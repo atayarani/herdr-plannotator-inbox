@@ -68,6 +68,7 @@ One mod, `plannotator-inbox`, in two modes: the **pane** (the default) and the *
   |---|---|---|
   | `mode` | pane | `"indicator"` for the status-bar piece |
   | `dataDir` | the locations above | Plannotator's data dir, when `PLANNOTATOR_DATA_DIR` names another (mods can't read environment variables) |
+  | `url` | none | an Inbox on another computer by its address (published over a tailnet with `plannotator inbox --tailscale`), used instead of this computer's; "Open in browser" opens it there too |
   | `thread` | | a thread id to open straight away (pane) |
   | `panel` / `stack` / `node` | `panel` / `panel-body` / `inbox` | the container the indicator shows, the stack in it, and the pane's node in that stack |
   | `indicator` | `inbox-indicator` | the indicator's node id (the pane stays quiet while it's in the layout) |
